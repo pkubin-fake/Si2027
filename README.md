@@ -2,7 +2,7 @@
 
 Windows 主机运行第一人称对战游戏，统一判定位置、命中和血量，分别渲染两名玩家的视角。香橙派上传键鼠输入，解码并显示 H.264 视频。开启 FPGA 模式后，玩家 1 的香橙派通过 PCIe DMA 发送场景数据，接收 FPGA 返回的候选目标和角色轮廓。
 
-**[下载完整项目 Si2027-Full-Lab.zip（321 MiB）](https://github.com/pkubin-fake/Si2027/releases/download/v1.0.0/Si2027-Full-Lab.zip)** · [核验记录](docs/Si2027-Verification.md) · [操作键位](docs/manual.md)
+**[下载完整项目 Si2027-Full-Lab.zip（v1.0.1）](https://github.com/pkubin-fake/Si2027/releases/download/v1.0.1/Si2027-Full-Lab.zip)** · [12 页实验报告](docs/Si2027-Report.pdf) · [核验记录](docs/Si2027-Verification.md) · [操作键位](docs/manual.md)
 
 完整包包含源码、运行程序、角色模型、园区资源和板端文件。GitHub 的 Source code 归档和 Git 克隆均缺少运行所需的 `assets/`、`data/`、`release/`。以下命令使用完整包。
 
@@ -19,11 +19,11 @@ Windows 主机运行第一人称对战游戏，统一判定位置、命中和血
 
 主机环境为 Windows 11、WSL2、WSLg、Ubuntu 22.04 x86_64 和 Windows OpenSSH 客户端。联机串流使用支持 NVENC 的 NVIDIA 显卡。
 
-下载完整包，在下载目录打开 PowerShell。以下命令核对 [SHA-256](docs/Si2027-Full-Lab.zip.sha256)，解压到新的 `C:\Si2027` 目录，并检查程序、SSH 工具和 WSL 发行版。
+将完整包和 [SHA-256 校验文件](https://github.com/pkubin-fake/Si2027/releases/download/v1.0.1/Si2027-Full-Lab.zip.sha256) 下载到同一目录。在该目录打开 PowerShell。以下命令核对文件摘要，解压到新的 `C:\Si2027` 目录，并检查程序、SSH 工具和 WSL 发行版。
 
 ```powershell
 $zip = '.\Si2027-Full-Lab.zip'
-$expected = '9b199defd7b6e87ca810c152432f80d4ad5f3f63716084af88b444d39d029e40'
+$expected = ((Get-Content -LiteralPath "$zip.sha256" -Raw).Trim() -split '\s+')[0]
 if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) { throw 'Checksum mismatch' }
 if (Test-Path C:\Si2027) { throw 'Choose a clean directory' }
 Unblock-File -LiteralPath $zip
@@ -54,7 +54,7 @@ bash verify.sh
 
 自检通过时显示 `PASS: local render, duel startup and RTL replay`。其中 8 组 RTL 测试逐字节比对仿真结果、期望值和归档的实板回读。
 
-**画面验收**　在同一终端执行下列命令，跳过入场动画，延迟 8 秒截图。打开 `C:\Si2027\runtime\gameplay.png`，对照本页截图核对园区、手枪和状态栏。
+**画面验收**　自检跳过入场动画，延迟 8 秒截图并检查亮度变化。手动重新截图时，在同一终端执行下列命令。打开 `C:\Si2027\runtime\gameplay.png`，对照本页截图核对园区、手枪和状态栏。
 
 ```bash
 FPS_SKIP_ENTRY=1 FPS_DIRECT_CAPTURE_DELAY_MS=8000 FPS_DIRECT_CAPTURE_PATH="$PWD/runtime/gameplay.png" timeout 60 xvfb-run -a bash local.sh
@@ -129,7 +129,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Check destination before continuing' }
 scp -r .\fpga .\client "openEuler@${hostPart}:Si2027/"
 ```
 
-单独传输板端材料时，下载 [Si2027-Board.zip](https://github.com/pkubin-fake/Si2027/releases/download/v1.0.0/Si2027-Board.zip)，核对 [板端 SHA-256](docs/Si2027-Board.zip.sha256)，解压至板上 `~/Si2027`。
+单独传输板端材料时，下载 [Si2027-Board.zip](https://github.com/pkubin-fake/Si2027/releases/download/v1.0.1/Si2027-Board.zip)，核对 [板端 SHA-256](https://github.com/pkubin-fake/Si2027/releases/download/v1.0.1/Si2027-Board.zip.sha256)，解压至板上 `~/Si2027`。
 
 ## 4. 安装普通客户端
 
