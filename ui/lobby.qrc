@@ -1,0 +1,8 @@
+<RCC>
+  <qresource prefix="/lobby">
+    <file>park.jpg</file>
+    <file>Claude.png</file>
+    <file>Deepseek.png</file>
+    <file>ChatGPT.png</file>
+  </qresource>
+</RCC>

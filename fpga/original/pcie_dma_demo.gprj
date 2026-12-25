@@ -1,0 +1,28 @@
+<?xml version="1" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW5AT-138B" pn="GW5AT-LV138PG484AC1/I0">gw5at138b-012</Device>
+    <FileList>
+        <File path="src/arb/arbiter_encryption.v" type="file.verilog" enable="1"/>
+        <File path="src/fifo_top/fifo_top.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll/gowin_pll.v" type="file.verilog" enable="1"/>
+        <File path="src/include/top_define.v" type="file.verilog" enable="1"/>
+        <File path="src/pcie/tlp_dec_encrypt.v" type="file.verilog" enable="1"/>
+        <File path="src/seg_driver.v" type="file.verilog" enable="1"/>
+        <File path="src/serdes/pcie_controller/pcie_controller.v" type="file.verilog" enable="1"/>
+        <File path="src/serdes/serdes.v" type="file.verilog" enable="1"/>
+        <File path="src/top.v" type="file.verilog" enable="1"/>
+        <File path="src/user_data_processor.v" type="file.verilog" enable="1"/>
+        <File path="src/dvk_cfg_v2.cst" type="file.cst" enable="0"/>
+        <File path="src/pcie_dma_demo.cst" type="file.cst" enable="1"/>
+        <File path="src/pcie_dma_demo.sdc" type="file.sdc" enable="1"/>
+        <File path="src/debug.gao" type="file.gao" enable="1"/>
+        <File path="src/gao/dma_debug.gao" type="file.gao" enable="0"/>
+        <File path="src/gao/dma_debug_rc.gao" type="file.gao" enable="0"/>
+        <File path="src/gao/dma_debug_rq.gao" type="file.gao" enable="0"/>
+        <File path="src/gao/ltssm_only.gao" type="file.gao" enable="0"/>
+        <File path="src/pcie_dma_demo.gsc" type="file.gsc" enable="1"/>
+    </FileList>
+</Project>

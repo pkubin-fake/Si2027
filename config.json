@@ -1,0 +1,77 @@
+{
+  "version": "3.5.0",
+  "profile": "performance",
+  "diagnostics": false,
+  "round_minutes": 30,
+  "host_ip": "",
+  "profiles": {
+    "performance": {
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "qp": 20,
+      "display_mode": "VGA_SAFE_1280x720_60"
+    },
+    "balanced": {
+      "width": 1600,
+      "height": 900,
+      "fps": 50,
+      "qp": 20,
+      "display_mode": "VGA_1920x1080_RB"
+    },
+    "quality": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "qp": 18,
+      "display_mode": "VGA_1920x1080_RB"
+    }
+  },
+  "assets": {
+    "scene": "assets/park/industrial_district_refined.bfs",
+    "characters": "assets/characters",
+    "rifle": "assets/rifle"
+  },
+  "players": [
+    {
+      "id": 1,
+      "name": "玩家1",
+      "ip": "",
+      "ssh": "",
+      "desktop_user": "openEuler",
+      "remote_dir": "/home/openEuler/boundaryfps-duel-v350",
+      "transport": "tcp",
+      "dma_allowed": false,
+      "input_port": 56101,
+      "remote_control_port": 56101,
+      "video_port": 56000,
+      "remote_video_port": 56111,
+      "local_video_port": 56211,
+      "local_dma_port": 56301,
+      "display": "auto",
+      "set_mode": false
+    },
+    {
+      "id": 2,
+      "name": "玩家2",
+      "ip": "",
+      "ssh": "",
+      "desktop_user": "openEuler",
+      "remote_dir": "/home/openEuler/boundaryfps-duel-v350",
+      "transport": "tcp",
+      "dma_allowed": false,
+      "input_port": 56103,
+      "remote_control_port": 56101,
+      "video_port": 56000,
+      "remote_video_port": 56111,
+      "local_video_port": 56212,
+      "local_dma_port": 56302,
+      "display": "auto",
+      "set_mode": true
+    }
+  ],
+  "offscreen_render": true,
+  "map": "industrial_road",
+  "character": "紫发龙翼礼裙",
+  "mode": "solo"
+}

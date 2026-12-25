@@ -1,0 +1,87 @@
+//Copyright (C)2014-2024 Gowin Semiconductor Corporation.
+//All rights reserved. 
+//File Title: Physical Constraints file
+//Tool Version: V1.9.9.03 (64-bit)
+//Part Number: GW5AT-LV138PG484AC1/I0
+//Device: GW5AT-138
+//Device Version: B
+//Created Time: Fri 06 21 14:49:57 2024
+
+//====================================================================
+//==                 Original Constraints (Keep These!)             ==
+//====================================================================
+
+// --- Onboard LEDs ---
+//IO_LOC "led[7]" P17;
+//IO_PORT "led[7]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+//IO_LOC "led[6]" R16;
+//IO_PORT "led[6]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+//IO_LOC "led[5]" P16;
+//IO_PORT "led[5]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+//IO_LOC "led[4]" P15;
+//IO_PORT "led[4]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "led[3]" N14;
+IO_PORT "led[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "led[2]" R14;
+IO_PORT "led[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "led[1]" P14;
+IO_PORT "led[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "led[0]" N13;
+IO_PORT "led[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// --- System Clock and PCIe Reset ---
+IO_LOC "pcie_rstn" L13;
+IO_PORT "pcie_rstn" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+IO_LOC "sys_clk_p" V18;
+IO_PORT "sys_clk_p" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+
+// --- PLL Location Constraint ---
+GROUP "u_pll" = {"u_pll/PLL_inst"} exclusive;
+GRP_LOC "u_pll" PLL_L[0] exclusive;
+
+
+//====================================================================
+//==        ADDED: 7-Segment Display Constraints (New Part)         ==
+//====================================================================
+// Port names MUST match your top.v module definition.
+
+// --- Segment Pins (DP[7:0]) ---
+// Corresponds to 'seg_pins' in the driver, connected to 'DP' in top.v
+IO_LOC "DP[0]" M21; // Maps to seg 'a'
+IO_PORT "DP[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "DP[1]" L21; // Maps to seg 'b'
+IO_PORT "DP[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "DP[2]" M17; // Maps to seg 'c'
+IO_PORT "DP[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "DP[3]" J22; // Maps to seg 'd'
+IO_PORT "DP[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "DP[4]" H22; // Maps to seg 'e'
+IO_PORT "DP[4]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "DP[5]" K21; // Maps to seg 'f'
+IO_PORT "DP[5]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "DP[6]" K22; // Maps to seg 'g'
+IO_PORT "DP[6]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "DP[7]" J20; // Maps to seg 'dp' (decimal point)
+IO_PORT "DP[7]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// --- Digit Select Pins (SEL_1 and SEL_2) ---
+// Corresponds to 'sel1_pins' and 'sel2_pins' in the driver.
+// SEL_1 controls digits 3, 2, 1, 0
+IO_LOC "SEL_1[0]" K17; // Digit 0 (Right-most)
+IO_PORT "SEL_1[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "SEL_1[1]" J17; // Digit 1
+IO_PORT "SEL_1[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "SEL_1[2]" L14; // Digit 2
+IO_PORT "SEL_1[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "SEL_1[3]" L15; // Digit 3
+IO_PORT "SEL_1[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// SEL_2 controls digits 7, 6, 5, 4
+IO_LOC "SEL_2[0]" L16; // Digit 4
+IO_PORT "SEL_2[0]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "SEL_2[1]" M16; // Digit 5
+IO_PORT "SEL_2[1]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "SEL_2[2]" H20; // Digit 6
+IO_PORT "SEL_2[2]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "SEL_2[3]" G20; // Digit 7 (Left-most)
+IO_PORT "SEL_2[3]" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;

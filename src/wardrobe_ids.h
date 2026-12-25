@@ -1,0 +1,2 @@
+constexpr auto marineSha="17d4021e1ac71dbb371a4b4fd99f2ddfaee3a83ac3cf209075cbfadd3dbbaa12";
+constexpr auto amberSha="d8b4a181d424642fdfa55d31e058f9ee1927d765d1a7b81d1c75579d0c7dc1d6";

@@ -1,0 +1,8 @@
+runtime/
+*.lic
+*.pem
+*.key
+*.pfx
+.env
+*.zip
+fpga/out/
