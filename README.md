@@ -13,7 +13,7 @@
 
 > 新板可以使用自己的 MAC 和 IP。完整硬件复现要求实验室同型号板、配套系统及可枚举的 PCIe 端点。如果 Flash 完全空白，请先由实验室按板级资料初始化。仓库包含 SRAM 恢复位流，不含通用首次烧写工具、系统镜像或个人许可证。
 
-![主机离线渲染示例](docs/render.png)
+![单人训练实机画面，跳过入场动画后的第一人称视角](docs/gameplay.png)
 
 ## 1. 在 Windows 准备完整包
 
@@ -48,7 +48,13 @@ sudo apt install -y build-essential cmake qt6-base-dev libqt6opengl6-dev qt6-bas
 bash verify.sh
 ```
 
-最后应看到 `PASS: local render, duel startup and RTL replay`。检查 `runtime/render.png`。其中的 FPGA 测试把当前 RTL 仿真结果与随包保存的期望值和历史板端回读逐组比较。此时可以不接板。
+最后应看到 `PASS: local render, duel startup and RTL replay`。其中的 FPGA 测试把当前 RTL 仿真结果与随包保存的期望值和历史板端回读逐组比较。此时可以不接板。
+
+**如何检查画面**　v1.0.0 包内的 docs/render.png 截到了黑帧，原自检只判断截图文件非空。请以本页的第一人称截图为参考。在 Ubuntu 项目根目录执行以下命令跳过入场动画，打开 runtime/gameplay.png 核对园区、手枪及界面。只影响这次截图。
+
+```bash
+FPS_SKIP_ENTRY=1 FPS_DIRECT_CAPTURE_DELAY_MS=8000 FPS_DIRECT_CAPTURE_PATH="$PWD/runtime/gameplay.png" timeout 60 xvfb-run -a bash local.sh
+```
 
 在 Windows 双击 `Local.cmd`，选择角色并点击“准备就绪”。看到入场动画转为手枪第一人称后按 F12 退出。联机前请在 Ubuntu 中测试两帧硬件编码，要求命令正常结束：
 
